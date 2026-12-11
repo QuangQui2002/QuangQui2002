@@ -19,8 +19,8 @@ ${text(note, { x: 22, y: 83, size: 15.5, font: 'bold', fill })}
 
 export default function links() {
   return {
-    'link-website': tile('dannydev.cv', 'Case studies and CV', C.ultra, '#fff', C.yellow),
-    'link-services': tile('Hire me', 'Open to freelance work', C.yellow, C.ink, C.tomato),
-    'link-email': tile('Say hello', 'dlquangqui@gmail.com', C.tomato, '#fff', C.ink),
+    'link-website': tile('dannydev.cv', 'Case studies and CV', C.blue, C.paper, C.sand),
+    'link-services': tile('Hire me', 'Open to freelance work', C.sand, C.ink, C.clay),
+    'link-email': tile('Say hello', 'dlquangqui@gmail.com', C.sage, C.paper, C.sand),
   };
 }

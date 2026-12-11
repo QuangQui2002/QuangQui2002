@@ -5,7 +5,7 @@ const W = 415;
 const H = 394;
 
 export default function walkieTalkie() {
-  const colors = [C.tomato, C.yellow, C.ultra, C.pink];
+  const colors = [C.blue, C.sand, C.steel, C.sage];
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   const plan = [
     [0, 0], [2, 0], [4, 0], [1, 1], [3, 1], [0, 2], [2, 2], [4, 2], [1, 3], [3, 3],
@@ -21,7 +21,7 @@ export default function walkieTalkie() {
   const booked = plan
     .map(([c, r], i) => {
       const fill = colors[((c + r) / 2) % 4];
-      const mark = fill === C.yellow || fill === C.pink ? C.ink : '#fff';
+      const mark = fill === C.sand ? C.ink : C.paper;
       const x = gx + c * cw + (cw - 5) / 2;
       const y = gy + r * ch + (ch - 5) / 2;
       return `<rect x="${gx + c * cw}" y="${gy + r * ch}" width="${cw - 5}" height="${ch - 5}" rx="7" fill="${fill}"/>
@@ -35,7 +35,7 @@ export default function walkieTalkie() {
   return svg({
     w: W,
     h: H,
-    bg: C.sky,
+    bg: C.haze,
     title: 'Walkie-Talkie Vietnam: runs a language center, with classes, schedules and attendance. Node.js, Express, EJS, MySQL.',
     css: `.c{animation:c 8s ease-out infinite}@keyframes c{0%{transform:scale(0)}3%{transform:scale(1.35)}5%,88%{transform:none}92%,100%{transform:scale(0)}}
 .w{animation:w 1.3s ease-in-out infinite}@keyframes w{0%,100%{opacity:.12}40%{opacity:1}}
@@ -45,11 +45,11 @@ export default function walkieTalkie() {
 <g style="transform-origin:80px 150px" class="r">
 <rect x="46" y="30" width="13" height="66" rx="6.5" fill="${C.ink}"/><rect x="92" y="72" width="20" height="18" rx="5" fill="${C.ink}"/>
 <rect x="36" y="84" width="88" height="138" rx="18" fill="${C.ink}"/>
-<rect x="48" y="97" width="64" height="32" rx="7" fill="${C.yellow}"/>${text('Hello!', { x: 80, y: 119, size: 16.5, font: 'bold', anchor: 'middle', fill: C.ink })}
-<g fill="${C.sky}">${Array.from({ length: 15 }, (_, i) => `<circle cx="${56 + (i % 5) * 12}" cy="${146 + Math.floor(i / 5) * 12}" r="3.4"/>`).join('')}</g>
-<rect x="56" y="188" width="48" height="18" rx="9" fill="${C.tomato}"/></g>
+<rect x="48" y="97" width="64" height="32" rx="7" fill="${C.sand}"/>${text('Hello!', { x: 80, y: 119, size: 16.5, font: 'bold', anchor: 'middle', fill: C.ink })}
+<g fill="${C.haze}">${Array.from({ length: 15 }, (_, i) => `<circle cx="${56 + (i % 5) * 12}" cy="${146 + Math.floor(i / 5) * 12}" r="3.4"/>`).join('')}</g>
+<rect x="56" y="188" width="48" height="18" rx="9" fill="${C.clay}"/></g>
 ${days.map((d, i) => text(d, { x: gx + i * cw + (cw - 5) / 2, y: 43, size: 13, font: 'bold', anchor: 'middle', fill: C.ink })).join('')}
-<g fill="#fff" fill-opacity=".55">${cells}</g>
+<g fill="${C.paper}" fill-opacity=".55">${cells}</g>
 ${booked}
 ${caption({
   x: 28,
@@ -58,7 +58,7 @@ ${caption({
   lines: ['Runs a language center: classes,', 'schedules and attendance.'],
   stack: 'Node.js, Express, EJS, MySQL',
   fill: C.ink,
-  soft: '#0B3F8F',
+  soft: C.blue,
 })}`,
   });
 }

@@ -14,20 +14,31 @@ const fonts = {
   text: load('BeVietnamPro-Medium'),
 };
 
+// The whole palette. Quiet blues carry the page, sand is the highlight, and clay is
+// kept for small details only.
 export const C = {
-  ultra: '#2B4BFF',
-  ultraDeep: '#1A2FB8',
-  sketch: '#E6EBFF',
-  yellow: '#FFD23F',
-  tomato: '#FF5533',
-  honey: '#FFB60A',
-  night: '#24135F',
-  green: '#0A6B3D',
-  sky: '#8FD3FF',
-  pink: '#FFB3D9',
-  ink: '#15152B',
-  white: '#FFFFFF',
+  ink: '#1F2533',
+  navy: '#272E47',
+  blue: '#3B5475',
+  slate: '#465D78',
+  steel: '#8097AF',
+  haze: '#C9D6E2',
+  mist: '#E9EDF3',
+  paper: '#F7F5F0',
+  sand: '#E8D5A8',
+  honey: '#E2CB97',
+  sage: '#42594F',
+  moss: '#86A393',
+  blush: '#E4D7D3',
+  clay: '#C08268',
 };
+
+/** Darken (amount < 0) or lighten (amount > 0) a hex color, from -1 to 1. */
+export function shade(hex, amount) {
+  const to = amount < 0 ? 0 : 255;
+  const mix = (i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - Math.abs(amount)) + to * Math.abs(amount));
+  return `#${[1, 3, 5].map((i) => mix(i).toString(16).padStart(2, '0')).join('')}`;
+}
 
 export const r1 = (n) => Math.round(n * 10) / 10;
 

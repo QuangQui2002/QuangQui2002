@@ -34,7 +34,7 @@ export default function activity() {
   return svg({
     w: W,
     h: H,
-    bg: C.yellow,
+    bg: C.mist,
     title: `${total} contributions on GitHub in the last year, week by week`,
     defs: `<g id="b">${bars}</g><clipPath id="played"><rect class="p" x="-${W}" width="${W}" height="${H}"/></clipPath>`,
     css: `.p{transform:translateX(${W}px);animation:p 16s linear infinite}@keyframes p{0%{transform:translateX(${x0 - 4}px)}92%,100%{transform:translateX(${W - x0 + 2}px)}}
@@ -42,9 +42,9 @@ export default function activity() {
     body: `
 ${text(count, { x: x0, y: 58, size: 38, font: 'display', fill: C.ink })}
 ${text('contributions in the last year', { x: x0 + measure(count, { size: 38, font: 'display' }) + 12, y: 57, size: 20, font: 'bold', fill: C.ink })}
-<use href="#b" fill="${C.ink}" fill-opacity=".82"/>
-<g clip-path="url(#played)"><use href="#b" fill="${C.ultra}"/></g>
-<g class="h"><path d="M0 78V214" stroke="${C.tomato}" stroke-width="3.5" stroke-linecap="round"/><circle cy="78" r="6.5" fill="${C.tomato}"/></g>
+<use href="#b" fill="${C.steel}"/>
+<g clip-path="url(#played)"><use href="#b" fill="${C.blue}"/></g>
+<g class="h"><path d="M0 78V214" stroke="${C.clay}" stroke-width="3.5" stroke-linecap="round"/><circle cy="78" r="6.5" fill="${C.clay}"/></g>
 ${labels}`,
   });
 }

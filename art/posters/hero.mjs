@@ -1,5 +1,5 @@
 // The name, half sketch and half finished product. A slider sweeps between the two.
-import { C, outline, r1, svg, text } from '../lib.mjs';
+import { C, outline, r1, shade, svg, text } from '../lib.mjs';
 
 const W = 846;
 const H = 372;
@@ -20,11 +20,11 @@ export default function hero() {
       const len = Math.hypot(c.x1 - last.x, c.y1 - last.y);
       if (len > 11) {
         handles += `M${r1(last.x)} ${r1(last.y)}L${r1(c.x1)} ${r1(c.y1)}`;
-        nodes += `<circle cx="${r1(c.x1)}" cy="${r1(c.y1)}" r="2.1" fill="${C.tomato}"/>`;
+        nodes += `<circle cx="${r1(c.x1)}" cy="${r1(c.y1)}" r="2.1" fill="${C.clay}"/>`;
       }
     }
     if (!last || Math.hypot(c.x - last.x, c.y - last.y) > 7) {
-      nodes += `<rect x="${r1(c.x - 2.6)}" y="${r1(c.y - 2.6)}" width="5.2" height="5.2" fill="#fff" stroke="${C.ultra}" stroke-width="1.3"/>`;
+      nodes += `<rect x="${r1(c.x - 2.6)}" y="${r1(c.y - 2.6)}" width="5.2" height="5.2" fill="${C.paper}" stroke="${C.blue}" stroke-width="1.3"/>`;
     }
     last = { x: c.x, y: c.y };
   });
@@ -42,32 +42,32 @@ export default function hero() {
     text('dannydev.cv', { ...site, fill }) +
     text('I turn ideas into products that run.', { ...line, fill });
 
-  const shade = Array.from({ length: 11 }, (_, i) => `<use href="#n" x="${11 - i}" y="${11 - i}"/>`).join('');
+  const depth = Array.from({ length: 11 }, (_, i) => `<use href="#n" x="${11 - i}" y="${11 - i}"/>`).join('');
 
   return svg({
     w: W,
     h: H,
-    bg: C.sketch,
+    bg: C.mist,
     title: 'Quang Qui, software engineer, full-stack. I turn ideas into products that run.',
     css: `.s{transform:translateX(520px);animation:s 13s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes s{0%,6%{transform:translateX(96px)}44%,58%{transform:translateX(872px)}96%,100%{transform:translateX(96px)}}`,
     defs: `<path id="n" d="${d}"/><clipPath id="done"><rect class="s" x="-900" width="900" height="${H}"/></clipPath>`,
     body: `
-<path d="${guides}" stroke="${C.ultra}" stroke-opacity=".3" stroke-dasharray="5 5" fill="none"/>
-<use href="#n" fill="#fff" stroke="${C.ultra}" stroke-width="1.8"/>
-<path d="${handles}" stroke="${C.tomato}" stroke-width="1.1" fill="none"/>
+<path d="${guides}" stroke="${C.blue}" stroke-opacity=".3" stroke-dasharray="5 5" fill="none"/>
+<use href="#n" fill="${C.paper}" stroke="${C.blue}" stroke-width="1.8"/>
+<path d="${handles}" stroke="${C.clay}" stroke-width="1.1" fill="none"/>
 ${nodes}
-${copy(C.ultra)}
+${copy(C.blue)}
 <g clip-path="url(#done)">
-<rect width="${W}" height="${H}" fill="${C.ultra}"/>
-<g fill="${C.ultraDeep}">${shade}</g>
-<use href="#n" fill="${C.yellow}"/>
-${copy('#fff')}
+<rect width="${W}" height="${H}" fill="${C.blue}"/>
+<g fill="${shade(C.blue, -0.3)}">${depth}</g>
+<use href="#n" fill="${C.sand}"/>
+${copy(C.paper)}
 </g>
 <g class="s">
-<path d="M0 0V${H}" stroke="${C.tomato}" stroke-width="4"/>
-<circle cy="${base - 46}" r="23" fill="${C.tomato}"/>
-<path d="M-7 ${base - 54}l-8 8 8 8M7 ${base - 54}l8 8-8 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0V${H}" stroke="${C.clay}" stroke-width="4"/>
+<circle cy="${base - 46}" r="23" fill="${C.clay}"/>
+<path d="M-7 ${base - 54}l-8 8 8 8M7 ${base - 54}l8 8-8 8" fill="none" stroke="${C.paper}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>`,
   });
 }
