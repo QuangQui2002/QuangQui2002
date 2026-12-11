@@ -33,6 +33,16 @@ export const C = {
   clay: '#C08268',
 };
 
+// The name banner has its own light blues.
+export const SKY = {
+  bg: '#B9D2F5',
+  block: '#8FB3EA',
+  name: '#2F62B5',
+  text: '#1F3A66',
+  sketch: '#F1F6FD',
+  white: '#FFFFFF',
+};
+
 /** Darken (amount < 0) or lighten (amount > 0) a hex color, from -1 to 1. */
 export function shade(hex, amount) {
   const to = amount < 0 ? 0 : 255;
