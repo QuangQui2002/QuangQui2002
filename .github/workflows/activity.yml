@@ -1,0 +1,35 @@
+name: Update the activity poster
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Mondays, 08:00 in Vietnam
+  workflow_dispatch: # run by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: art
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+      - name: Commit if the picture changed
+        run: |
+          git add activity.json ../assets/activity.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update activity poster"
+          git push
